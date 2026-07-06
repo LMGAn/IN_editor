@@ -1,0 +1,67 @@
+{
+  "name": "in-table-editor",
+  "displayName": "IN 表格编辑器",
+  "version": "1.0.2",
+  "description": "在 VS Code 中将 .in / .out 工程输入文件按分段渲染为可编辑表格视图。",
+  "publisher": "MuLuo",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "main": "./src/extensions.js",
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "in",
+    "table",
+    "editor",
+    "engineering",
+    "simulation"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "inTableEditor.openInTableEditor",
+        "title": "打开 .in / .out 表格编辑器",
+        "category": "IN 表格编辑器"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "inTableEditor.inTableEditor",
+        "displayName": "IN 表格编辑器",
+        "selector": [
+          {
+            "filenamePattern": "*.in"
+          },
+          {
+            "filenamePattern": "*.out"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "inTableEditor.openInTableEditor",
+          "when": "resourceExtname == .in || resourceExtname == .out",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "inTableEditor.openInTableEditor",
+          "when": "resourceExtname == .in || resourceExtname == .out",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "inTableEditor.openInTableEditor",
+          "when": "resourceExtname == .in || resourceExtname == .out"
+        }
+      ]
+    }
+  }
+}
